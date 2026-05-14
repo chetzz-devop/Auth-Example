@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Task</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #0a0a0b;
+        padding: 20px;
+      }
+
+      .form-container {
+        width: 100%;
+        max-width: 480px;
+        background: #18181b;
+        padding: 40px;
+        border-radius: 16px;
+        border: 1px solid #27272a;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+
+      .title {
+        font-size: 28px;
+        font-weight: 600;
+        color: #fafafa;
+        margin-bottom: 8px;
+      }
+
+      .subtitle {
+        font-size: 14px;
+        color: #71717a;
+      }
+
+      .form-group {
+        margin-bottom: 24px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #a1a1aa;
+        font-size: 14px;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 14px 16px;
+        background: #09090b;
+        border: 1px solid #27272a;
+        border-radius: 10px;
+        outline: none;
+        font-size: 15px;
+        color: #fafafa;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: #52525b;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+      }
+
+      textarea {
+        resize: none;
+        height: 120px;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      .btn {
+        flex: 1;
+        border: none;
+        padding: 14px 24px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+        text-decoration: none;
+        text-align: center;
+        display: inline-block;
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .save-btn {
+        background: #fafafa;
+        color: #09090b;
+      }
+
+      .save-btn:hover {
+        background: #e4e4e7;
+      }
+
+      .cancel-btn {
+        background: #27272a;
+        color: #a1a1aa;
+      }
+
+      .cancel-btn:hover {
+        background: #3f3f46;
+        color: #fafafa;
+      }
+
+      /* Style Django form widgets */
+      .form-group input[type="text"],
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 14px 16px;
+        background: #09090b;
+        border: 1px solid #27272a;
+        border-radius: 10px;
+        outline: none;
+        font-size: 15px;
+        color: #fafafa;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+
+      @media (max-width: 480px) {
+        .form-container {
+          padding: 24px;
+        }
+
+        .title {
+          font-size: 24px;
+        }
+
+        .btn-group {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <div class="header">
+        <h1 class="title">Edit Task</h1>
+        <p class="subtitle">Update your task details below</p>
+      </div>
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+          <label>Task details</label>
+          <p>Name {{ details.name }}</p>
+
+          Time {{details.time}} Activity{{details.decs}}
+        </div>
+
+        <div class="btn-group">
+          <button type="submit" class="btn save-btn">Save Changes</button>
+          <a href="{% url 'task' %}" class="btn cancel-btn"> Cancel </a>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
