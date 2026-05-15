@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delete Anime</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        background: #0f172a;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .delete-container {
+        background: #1e293b;
+        width: 420px;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      }
+
+      .title {
+        color: #ef4444;
+        font-size: 34px;
+        margin-bottom: 20px;
+      }
+
+      .message {
+        color: white;
+        font-size: 20px;
+        margin-bottom: 30px;
+        line-height: 1.5;
+      }
+
+      .anime-name {
+        color: #facc15;
+        font-weight: bold;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+      }
+
+      .btn {
+        text-decoration: none;
+        padding: 12px 22px;
+        border-radius: 10px;
+        font-weight: bold;
+        transition: 0.3s;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      .delete-btn {
+        background: #ef4444;
+        color: white;
+      }
+
+      .delete-btn:hover {
+        background: #dc2626;
+        transform: scale(1.05);
+      }
+
+      .cancel-btn {
+        background: #334155;
+        color: white;
+      }
+
+      .cancel-btn:hover {
+        background: #475569;
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="delete-container">
+      <h1 class="title">🗑 Delete Anime</h1>
+
+      <p class="message">
+        Are you sure you want to delete
+        <span class="anime-name"> "{{ item.name }}" </span> ?
+      </p>
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <div class="btn-group">
+          <button type="submit" class="btn delete-btn">Yes, Delete</button>
+
+          <a href="{% url 'disp' %}" class="btn cancel-btn"> Cancel </a>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

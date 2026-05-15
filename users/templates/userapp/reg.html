@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        background: #0f172a;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .register-container {
+        width: 420px;
+        background: #1e293b;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      }
+
+      .title {
+        text-align: center;
+        color: #38bdf8;
+        font-size: 36px;
+        margin-bottom: 30px;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      form p {
+        display: flex;
+        flex-direction: column;
+      }
+
+      label {
+        color: white;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      input {
+        padding: 12px;
+        border: none;
+        outline: none;
+        border-radius: 10px;
+        background: #334155;
+        color: white;
+        font-size: 16px;
+      }
+
+      input:focus {
+        border: 2px solid #38bdf8;
+      }
+
+      .register-btn {
+        background: #22c55e;
+        color: white;
+        border: none;
+        padding: 13px;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .register-btn:hover {
+        background: #16a34a;
+        transform: scale(1.03);
+      }
+
+      .login-link {
+        text-align: center;
+        margin-top: 20px;
+        color: #cbd5e1;
+      }
+
+      .login-link a {
+        color: #38bdf8;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .login-link a:hover {
+        text-decoration: underline;
+      }
+
+      ul.errorlist {
+        color: #ef4444;
+        list-style: none;
+        margin-bottom: 5px;
+        font-size: 14px;
+      }
+
+      .helptext {
+        color: #94a3b8;
+        font-size: 12px;
+        margin-top: 4px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="register-container">
+      <h1 class="title">📝 Register</h1>
+
+      <form method="POST">
+        {% csrf_token %} {{ reg.as_p }}
+        <a href="{%url 'disp' %}">
+          <button type="submit" class="register-btn">Create Account</button>
+        </a>
+      </form>
+
+      <div class="login-link">
+        Already have an account?
+        <a href="{%url 'login' %}">Login</a>
+      </div>
+    </div>
+  </body>
+</html>

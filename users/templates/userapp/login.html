@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        background: #0f172a;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .login-container {
+        width: 400px;
+        background: #1e293b;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      }
+
+      .title {
+        text-align: center;
+        color: #38bdf8;
+        margin-bottom: 30px;
+        font-size: 36px;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: #334155;
+        color: white;
+        font-size: 16px;
+        outline: none;
+      }
+
+      button {
+        background: #22c55e;
+        color: white;
+        border: none;
+        padding: 13px;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: #16a34a;
+      }
+
+      label {
+        color: white;
+        margin-bottom: 6px;
+        display: block;
+      }
+
+      .register-link {
+        text-align: center;
+        margin-top: 20px;
+        color: #cbd5e1;
+      }
+
+      .register-link a {
+        color: #38bdf8;
+        text-decoration: none;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="login-container">
+      <h1 class="title">🔐 Login</h1>
+
+      <form method="POST">
+        {% csrf_token %} {{ form.as_p }}
+        <a href="{%url 'disp' %}">
+          <button type="submit">Login</button>
+        </a>
+      </form>
+
+      <div class="register-link">
+        Don’t have an account?
+        <a href="{%url 'regform' %}">Register</a>
+      </div>
+    </div>
+  </body>
+</html>

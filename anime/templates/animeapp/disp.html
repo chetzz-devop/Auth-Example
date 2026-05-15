@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fav Anime</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg: #0a0e1a;
+        --surface: #111827;
+        --card: #1a2236;
+        --border: #1e2d4a;
+        --border-hover: #2d4a7a;
+        --sky: #38bdf8;
+        --sky-dim: rgba(56, 189, 248, 0.12);
+        --green: #22c55e;
+        --green-hover: #16a34a;
+        --red: #ef4444;
+        --red-hover: #dc2626;
+        --blue: #3b82f6;
+        --blue-hover: #2563eb;
+        --yellow: #facc15;
+        --text: #e2e8f0;
+        --text-dim: #94a3b8;
+        --text-muted: #64748b;
+        --radius: 16px;
+        --radius-sm: 10px;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        line-height: 1.5;
+        overflow-x: hidden;
+      }
+
+      /* ── Background atmosphere ── */
+      body::before {
+        content: "";
+        position: fixed;
+        top: -40%;
+        left: -20%;
+        width: 80vw;
+        height: 80vw;
+        background: radial-gradient(
+          circle,
+          rgba(56, 189, 248, 0.06) 0%,
+          transparent 60%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+      body::after {
+        content: "";
+        position: fixed;
+        bottom: -30%;
+        right: -10%;
+        width: 60vw;
+        height: 60vw;
+        background: radial-gradient(
+          circle,
+          rgba(250, 204, 21, 0.04) 0%,
+          transparent 60%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* ── Scrollbar ── */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 3px;
+      }
+
+      /* ── Shared ── */
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 24px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        padding: 10px 20px;
+        border-radius: var(--radius-sm);
+        border: none;
+        cursor: pointer;
+        color: #fff;
+        transition: all 0.2s ease;
+      }
+      .btn:active {
+        transform: scale(0.96);
+      }
+      .btn-green {
+        background: var(--green);
+      }
+      .btn-green:hover {
+        background: var(--green-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 20px rgba(34, 197, 94, 0.3);
+      }
+      .btn-red {
+        background: var(--red);
+      }
+      .btn-red:hover {
+        background: var(--red-hover);
+      }
+      .btn-blue {
+        background: var(--blue);
+      }
+      .btn-blue:hover {
+        background: var(--blue-hover);
+      }
+      .btn-ghost {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text-dim);
+      }
+      .btn-ghost:hover {
+        border-color: var(--border-hover);
+        color: #fff;
+      }
+
+      .input {
+        width: 100%;
+        padding: 12px 16px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        color: #fff;
+        font-size: 14px;
+        font-family: inherit;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        outline: none;
+      }
+      .input::placeholder {
+        color: var(--text-muted);
+      }
+      .input:focus {
+        border-color: var(--sky);
+        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+      }
+
+      /* ── Auth Screen ── */
+      #auth-screen {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .auth-box {
+        width: 100%;
+        max-width: 420px;
+      }
+      .auth-logo {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      .auth-logo-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        background: var(--sky-dim);
+        border: 1px solid rgba(56, 189, 248, 0.2);
+        border-radius: 20px;
+        margin-bottom: 16px;
+      }
+      .auth-logo-icon svg {
+        color: var(--sky);
+      }
+      .auth-logo h1 {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--sky);
+        letter-spacing: -0.5px;
+      }
+      .auth-logo p {
+        color: var(--text-muted);
+        font-size: 14px;
+        margin-top: 4px;
+      }
+
+      .auth-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+      }
+      .auth-tabs {
+        display: flex;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        margin-bottom: 28px;
+      }
+      .auth-tab {
+        flex: 1;
+        padding: 10px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 600;
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .auth-tab.active {
+        background: var(--sky);
+        color: var(--bg);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-dim);
+        margin-bottom: 6px;
+      }
+      .form-error {
+        background: rgba(239, 68, 68, 0.1);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        border-radius: var(--radius-sm);
+        padding: 12px 16px;
+        color: #f87171;
+        font-size: 13px;
+        margin-bottom: 16px;
+      }
+
+      .spinner {
+        width: 20px;
+        height: 20px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 0.6s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ── Main App ── */
+      #app-screen {
+        display: none;
+        min-height: 100vh;
+      }
+
+      /* Header */
+      .app-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(10, 14, 26, 0.85);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border);
+      }
+      .app-header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 24px;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .app-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .app-logo-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--sky-dim);
+        border: 1px solid rgba(56, 189, 248, 0.2);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .app-logo-icon svg {
+        color: var(--sky);
+      }
+      .app-logo h1 {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--sky);
+        letter-spacing: -0.3px;
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .user-badge {
+        display: none;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: var(--text-muted);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 8px 14px;
+        border-radius: var(--radius-sm);
+      }
+      @media (min-width: 640px) {
+        .user-badge {
+          display: inline-flex;
+        }
+      }
+
+      /* Stats */
+      .stats-bar {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin: 32px 0 28px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .stats-bar h2 {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .stats-bar .count {
+        font-size: 28px;
+        font-weight: 800;
+        color: #fff;
+        margin-top: 2px;
+      }
+      .stats-bar .count span {
+        font-size: 15px;
+        font-weight: 400;
+        color: var(--text-muted);
+      }
+      .avg-rating {
+        text-align: right;
+      }
+      .avg-rating p {
+        font-size: 11px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .avg-rating .val {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--yellow);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        justify-content: flex-end;
+      }
+
+      /* Grid */
+      .anime-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+        padding-bottom: 60px;
+      }
+
+      /* Card */
+      .anime-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease,
+          border-color 0.3s ease;
+      }
+      .anime-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        border-color: var(--border-hover);
+      }
+      .card-img-wrap {
+        position: relative;
+        height: 280px;
+        overflow: hidden;
+      }
+      .card-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+      .anime-card:hover .card-img-wrap img {
+        transform: scale(1.06);
+      }
+      .card-img-gradient {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, var(--card) 0%, transparent 50%);
+        pointer-events: none;
+      }
+      .card-rating-badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(8px);
+        border-radius: 8px;
+        padding: 4px 10px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .card-rating-badge svg {
+        color: var(--yellow);
+      }
+      .card-genre-badge {
+        position: absolute;
+        bottom: 12px;
+        left: 12px;
+        background: var(--sky-dim);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        border-radius: 8px;
+        padding: 4px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--sky);
+      }
+      .card-body {
+        padding: 20px;
+      }
+      .card-body h2 {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--yellow);
+        margin-bottom: 10px;
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .card-stars {
+        display: flex;
+        gap: 2px;
+        margin-bottom: 10px;
+      }
+      .card-stars svg {
+        width: 14px;
+        height: 14px;
+      }
+      .card-stars .filled {
+        color: var(--yellow);
+      }
+      .card-stars .empty {
+        color: var(--border);
+      }
+      .card-info {
+        font-size: 14px;
+        color: var(--text-dim);
+      }
+      .card-info span {
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+      .card-btns {
+        display: flex;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .card-btns .btn {
+        flex: 1;
+        justify-content: center;
+        padding: 9px 12px;
+        font-size: 13px;
+      }
+
+      /* Empty state */
+      .empty-state {
+        text-align: center;
+        padding: 100px 20px;
+      }
+      .empty-icon {
+        width: 80px;
+        height: 80px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        margin: 0 auto 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .empty-icon svg {
+        color: var(--text-muted);
+      }
+      .empty-state h3 {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text-dim);
+        margin-bottom: 8px;
+      }
+      .empty-state p {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-bottom: 28px;
+      }
+
+      /* Skeleton */
+      .skeleton-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+      }
+      .skeleton-card {
+        background: var(--card);
+        border-radius: var(--radius);
+        overflow: hidden;
+        animation: pulse 1.5s ease-in-out infinite;
+      }
+      .skeleton-card .sk-img {
+        height: 280px;
+        background: var(--border);
+      }
+      .skeleton-card .sk-body {
+        padding: 20px;
+      }
+      .skeleton-card .sk-line {
+        height: 14px;
+        background: var(--border);
+        border-radius: 6px;
+        margin-bottom: 12px;
+      }
+      .skeleton-card .sk-line:last-child {
+        width: 60%;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      /* ── Modal ── */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(6px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        animation: fadeIn 0.2s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .modal {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 36px;
+        max-width: 480px;
+        width: 100%;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+        animation: slideUp 0.25s ease;
+      }
+      @keyframes slideUp {
+        from {
+          transform: translateY(20px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      .modal-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal-icon.danger {
+        background: rgba(239, 68, 68, 0.1);
+        border: 1px solid rgba(239, 68, 68, 0.2);
+      }
+      .modal-icon.danger svg {
+        color: #f87171;
+      }
+      .modal h3 {
+        text-align: center;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .modal p {
+        text-align: center;
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-bottom: 28px;
+      }
+      .modal-btns {
+        display: flex;
+        gap: 12px;
+      }
+      .modal-btns .btn {
+        flex: 1;
+        justify-content: center;
+        padding: 12px;
+      }
+
+      /* ── Form Modal ── */
+      .form-modal {
+        max-width: 520px;
+      }
+      .form-modal .form-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+      .form-modal .form-header h2 {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--sky);
+      }
+      .img-preview {
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        height: 180px;
+        margin-bottom: 24px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+      }
+      .img-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .form-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 8px;
+      }
+      .form-actions .btn {
+        flex: 1;
+        justify-content: center;
+        padding: 13px;
+      }
+
+      /* ── Responsive ── */
+      @media (max-width: 640px) {
+        .app-header-inner {
+          padding: 12px 16px;
+        }
+        .container {
+          padding: 0 16px;
+        }
+        .anime-grid {
+          gap: 16px;
+        }
+        .card-img-wrap {
+          height: 220px;
+        }
+        .auth-card {
+          padding: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ═══════ AUTH SCREEN ═══════ -->
+    <div id="auth-screen">
+      <div class="auth-box">
+        <div class="auth-logo">
+          <div class="auth-logo-icon">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m7 2 10 5-10 5V2Z" />
+              <path
+                d="M2 17h3.4a2 2 0 0 1 1.7.9l1.8 2.2a2 2 0 0 0 1.7.9h2.8a2 2 0 0 0 1.7-.9l1.8-2.2a2 2 0 0 1 1.7-.9H22"
+              />
+            </svg>
+          </div>
+          <h1>Fav Anime</h1>
+          <p>Your personal anime collection</p>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button
+              class="auth-tab active"
+              id="tab-login"
+              onclick="switchTab('login')"
+            >
+              Login
+            </button>
+            <button
+              class="auth-tab"
+              id="tab-register"
+              onclick="switchTab('register')"
+            >
+              Register
+            </button>
+          </div>
+
+          <form id="auth-form" onsubmit="handleAuth(event)">
+            <div class="form-group">
+              <label>Email</label>
+              <input
+                class="input"
+                type="email"
+                id="auth-email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input
+                class="input"
+                type="password"
+                id="auth-pass"
+                placeholder="••••••••"
+                required
+                minlength="6"
+              />
+            </div>
+            <div id="auth-error" class="form-error" style="display: none"></div>
+            <button
+              class="btn btn-green"
+              type="submit"
+              id="auth-submit"
+              style="
+                width: 100%;
+                justify-content: center;
+                padding: 13px;
+                font-size: 15px;
+              "
+            >
+              Sign In
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ APP SCREEN ═══════ -->
+    <div id="app-screen">
+      <header class="app-header">
+        <div class="container app-header-inner">
+          <div class="app-logo">
+            <div class="app-logo-icon">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m7 2 10 5-10 5V2Z" />
+                <path
+                  d="M2 17h3.4a2 2 0 0 1 1.7.9l1.8 2.2a2 2 0 0 0 1.7.9h2.8a2 2 0 0 0 1.7-.9l1.8-2.2a2 2 0 0 1 1.7-.9H22"
+                />
+              </svg>
+            </div>
+            <h1>Fav Anime</h1>
+          </div>
+          <div class="header-actions">
+            <div class="user-badge" id="user-badge">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span id="user-email"></span>
+            </div>
+            <button class="btn btn-green" onclick="openForm()">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14" />
+                <path d="M12 5v14" />
+              </svg>
+              Add Anime
+            </button>
+            <button class="btn btn-ghost" onclick="handleLogout()">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              <span class="hide-sm">Logout</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container">
+        <div class="stats-bar" id="stats-bar">
+          <div>
+            <h2>Your Collection</h2>
+            <div class="count" id="stats-count">0 <span>anime</span></div>
+          </div>
+          <div class="avg-rating" id="avg-rating" style="display: none">
+            <p>Avg Rating</p>
+            <div class="val">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                stroke="none"
+              >
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <span id="avg-val">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="anime-content"></div>
+      </main>
+    </div>
+
+    <!-- ═══════ DELETE MODAL ═══════ -->
+    <div id="delete-modal" class="modal-overlay" style="display: none">
+      <div class="modal">
+        <div class="modal-icon danger">
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 6h18" />
+            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+            <line x1="10" y1="11" x2="10" y2="17" />
+            <line x1="14" y1="11" x2="14" y2="17" />
+          </svg>
+        </div>
+        <h3>Delete Anime?</h3>
+        <p>This action cannot be undone.</p>
+        <div class="modal-btns">
+          <button class="btn btn-ghost" onclick="closeDeleteModal()">
+            Cancel
+          </button>
+          <button
+            class="btn btn-red"
+            id="confirm-delete-btn"
+            onclick="confirmDelete()"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ FORM MODAL ═══════ -->
+    <div id="form-modal" class="modal-overlay" style="display: none">
+      <div class="modal form-modal">
+        <div class="form-header">
+          <button
+            class="btn btn-ghost"
+            onclick="closeForm()"
+            style="padding: 6px 12px; font-size: 13px"
+          >
+            Back
+          </button>
+          <h2 id="form-title">Add New Anime</h2>
+        </div>
+
+        <div class="img-preview" id="img-preview" style="display: none">
+          <img id="img-preview-img" src="" alt="Preview" />
+        </div>
+
+        <form id="anime-form" onsubmit="handleFormSubmit(event)">
+          <input type="hidden" id="form-id" />
+          <div class="form-group">
+            <label>Anime Name</label>
+            <input
+              class="input"
+              type="text"
+              id="form-name"
+              placeholder="e.g. Demon Slayer"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Genre</label>
+            <input
+              class="input"
+              type="text"
+              id="form-genre"
+              placeholder="e.g. Action, Fantasy"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Rating (0 - 10)</label>
+            <input
+              class="input"
+              type="number"
+              id="form-ratings"
+              placeholder="e.g. 9.2"
+              step="0.1"
+              min="0"
+              max="10"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Main Character</label>
+            <input
+              class="input"
+              type="text"
+              id="form-main_c"
+              placeholder="e.g. Tanjiro Kamado"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Image URL</label>
+            <input
+              class="input"
+              type="url"
+              id="form-img"
+              placeholder="https://..."
+              oninput="previewImg()"
+            />
+          </div>
+          <div id="form-error" class="form-error" style="display: none"></div>
+          <div class="form-actions">
+            <button class="btn btn-ghost" type="button" onclick="closeForm()">
+              Cancel
+            </button>
+            <button
+              class="btn btn-green"
+              type="submit"
+              id="form-submit-btn"
+              style="font-size: 15px"
+            >
+              Add Anime
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      // ── Supabase Init ──
+      const SUPABASE_URL = "https://qygcfgzjgqrazzaepzxo.supabase.co";
+      const SUPABASE_KEY =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5Z2NmZ3pqZ3FyYXp6YWVwenhvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3ODI0MzgsImV4cCI6MjA5NDM1ODQzOH0.vvXLAP3GFpV9bncSB7IQYVkHFubA9-54Z4r0kXjRKU8";
+      const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+      let currentUser = null;
+      let disp = [];
+      let deleteTargetId = null;
+
+      // ── Auth ──
+      const authScreen = document.getElementById("auth-screen");
+      const appScreen = document.getElementById("app-screen");
+      let authMode = "login";
+
+      function switchTab(mode) {
+        authMode = mode;
+        document
+          .getElementById("tab-login")
+          .classList.toggle("active", mode === "login");
+        document
+          .getElementById("tab-register")
+          .classList.toggle("active", mode === "register");
+        document.getElementById("auth-submit").textContent =
+          mode === "login" ? "Sign In" : "Create Account";
+        document.getElementById("auth-error").style.display = "none";
+      }
+
+      async function handleAuth(e) {
+        e.preventDefault();
+        const email = document.getElementById("auth-email").value;
+        const pass = document.getElementById("auth-pass").value;
+        const errEl = document.getElementById("auth-error");
+        const btn = document.getElementById("auth-submit");
+        errEl.style.display = "none";
+        btn.disabled = true;
+        btn.innerHTML = '<div class="spinner"></div>';
+
+        let result;
+        if (authMode === "login") {
+          result = await sb.auth.signInWithPassword({ email, password: pass });
+        } else {
+          result = await sb.auth.signUp({ email, password: pass });
+        }
+        btn.disabled = false;
+        btn.textContent = authMode === "login" ? "Sign In" : "Create Account";
+
+        if (result.error) {
+          errEl.textContent = result.error.message;
+          errEl.style.display = "block";
+        }
+      }
+
+      async function handleLogout() {
+        await sb.auth.signOut();
+      }
+
+      sb.auth.onAuthStateChange((event, session) => {
+        if (session?.user) {
+          currentUser = session.user;
+          showApp();
+        } else {
+          currentUser = null;
+          showAuth();
+        }
+      });
+
+      // Init session
+      (async () => {
+        const {
+          data: { session },
+        } = await sb.auth.getSession();
+        if (session?.user) {
+          currentUser = session.user;
+          showApp();
+        } else {
+          showAuth();
+        }
+      })();
+
+      function showAuth() {
+        authScreen.style.display = "flex";
+        appScreen.style.display = "none";
+      }
+      function showApp() {
+        authScreen.style.display = "none";
+        appScreen.style.display = "block";
+        document.getElementById("user-email").textContent = currentUser.email;
+        fetchAnime();
+      }
+
+      // ── Fetch ──
+      async function fetchAnime() {
+        const content = document.getElementById("anime-content");
+        content.innerHTML = renderSkeletons();
+
+        const { data, error } = await sb
+          .from("anime")
+          .select("*")
+          .order("created_at", { ascending: false });
+        if (error) {
+          console.error(error);
+          return;
+        }
+        disp = data || [];
+        renderAnime();
+      }
+
+      function renderAnime() {
+        const content = document.getElementById("anime-content");
+        const countEl = document.getElementById("stats-count");
+        const avgEl = document.getElementById("avg-rating");
+        const avgVal = document.getElementById("avg-val");
+
+        countEl.innerHTML = disp.length + " <span>anime</span>";
+
+        if (disp.length > 0) {
+          const avg = (
+            disp.reduce((s, a) => s + Number(a.ratings), 0) / disp.length
+          ).toFixed(1);
+          avgEl.style.display = "block";
+          avgVal.textContent = avg;
+        } else {
+          avgEl.style.display = "none";
+        }
+
+        if (disp.length === 0) {
+          content.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 2 10 5-10 5V2Z"/><path d="M2 17h3.4a2 2 0 0 1 1.7.9l1.8 2.2a2 2 0 0 0 1.7.9h2.8a2 2 0 0 0 1.7-.9l1.8-2.2a2 2 0 0 1 1.7-.9H22"/></svg>
+            </div>
+            <h3>No Anime Added Yet</h3>
+            <p>Start building your collection</p>
+            <button class="btn btn-green" onclick="openForm()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              Add Your First Anime
+            </button>
+          </div>`;
+          return;
+        }
+
+        content.innerHTML =
+          '<div class="anime-grid">' +
+          disp.map((anime) => renderCard(anime)).join("") +
+          "</div>";
+      }
+
+      function renderCard(anime) {
+        const stars = Math.round(Number(anime.ratings) / 2);
+        const isOwner = anime.user_id === currentUser?.id;
+        const fallback =
+          "https://images.pexels.com/photos/1666779/pexels-photo-1666779.jpeg?auto=compress&cs=tinysrgb&w=600";
+        const imgSrc = anime.img || fallback;
+
+        let starsHtml = "";
+        for (let i = 0; i < 5; i++) {
+          starsHtml += `<svg viewBox="0 0 24 24" fill="currentColor" stroke="none" class="${i < stars ? "filled" : "empty"}"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+        }
+
+        return `
+        <div class="anime-card">
+          <div class="card-img-wrap">
+            <img src="${imgSrc}" alt="${anime.name}" onerror="this.src='${fallback}'">
+            <div class="card-img-gradient"></div>
+            <div class="card-rating-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              ${anime.ratings}
+            </div>
+            <div class="card-genre-badge">${anime.genre}</div>
+          </div>
+          <div class="card-body">
+            <h2>${anime.name}</h2>
+            <div class="card-stars">${starsHtml}</div>
+            <div class="card-info"><span>Main Character</span> &mdash; ${anime.main_c}</div>
+            ${
+              isOwner
+                ? `
+            <div class="card-btns">
+              <button class="btn btn-blue" onclick="openForm('${anime.id}')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                Edit
+              </button>
+              <button class="btn btn-red" onclick="openDeleteModal('${anime.id}')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                Delete
+              </button>
+            </div>`
+                : ""
+            }
+          </div>
+        </div>`;
+      }
+
+      function renderSkeletons() {
+        let html = '<div class="skeleton-grid">';
+        for (let i = 0; i < 4; i++) {
+          html += `<div class="skeleton-card"><div class="sk-img"></div><div class="sk-body"><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line"></div></div></div>`;
+        }
+        return html + "</div>";
+      }
+
+      // ── Delete ──
+      function openDeleteModal(id) {
+        deleteTargetId = id;
+        document.getElementById("delete-modal").style.display = "flex";
+      }
+      function closeDeleteModal() {
+        deleteTargetId = null;
+        document.getElementById("delete-modal").style.display = "none";
+      }
+      async function confirmDelete() {
+        if (!deleteTargetId) return;
+        await sb.from("anime").delete().eq("id", deleteTargetId);
+        closeDeleteModal();
+        fetchAnime();
+      }
+
+      // ── Form ──
+      function openForm(editId) {
+        const modal = document.getElementById("form-modal");
+        const title = document.getElementById("form-title");
+        const submitBtn = document.getElementById("form-submit-btn");
+        document.getElementById("form-error").style.display = "none";
+
+        if (editId) {
+          const anime = disp.find((a) => a.id === editId);
+          if (!anime) return;
+          title.textContent = "Edit Anime";
+          submitBtn.textContent = "Save Changes";
+          document.getElementById("form-id").value = anime.id;
+          document.getElementById("form-name").value = anime.name;
+          document.getElementById("form-genre").value = anime.genre;
+          document.getElementById("form-ratings").value = anime.ratings;
+          document.getElementById("form-main_c").value = anime.main_c;
+          document.getElementById("form-img").value = anime.img;
+        } else {
+          title.textContent = "Add New Anime";
+          submitBtn.textContent = "Add Anime";
+          document.getElementById("form-id").value = "";
+          document.getElementById("anime-form").reset();
+        }
+        previewImg();
+        modal.style.display = "flex";
+      }
+      function closeForm() {
+        document.getElementById("form-modal").style.display = "none";
+      }
+
+      function previewImg() {
+        const url = document.getElementById("form-img").value;
+        const preview = document.getElementById("img-preview");
+        const img = document.getElementById("img-preview-img");
+        if (url) {
+          img.src = url;
+          img.onerror = () => {
+            preview.style.display = "none";
+          };
+          img.onload = () => {
+            preview.style.display = "block";
+          };
+        } else {
+          preview.style.display = "none";
+        }
+      }
+
+      async function handleFormSubmit(e) {
+        e.preventDefault();
+        const errEl = document.getElementById("form-error");
+        const btn = document.getElementById("form-submit-btn");
+        errEl.style.display = "none";
+
+        const id = document.getElementById("form-id").value;
+        const name = document.getElementById("form-name").value.trim();
+        const genre = document.getElementById("form-genre").value.trim();
+        const ratings = parseFloat(
+          document.getElementById("form-ratings").value,
+        );
+        const main_c = document.getElementById("form-main_c").value.trim();
+        const img = document.getElementById("form-img").value.trim();
+
+        if (isNaN(ratings) || ratings < 0 || ratings > 10) {
+          errEl.textContent = "Rating must be between 0 and 10.";
+          errEl.style.display = "block";
+          return;
+        }
+
+        btn.disabled = true;
+        btn.innerHTML = '<div class="spinner"></div>';
+
+        const payload = {
+          name,
+          genre,
+          ratings,
+          main_c,
+          img,
+          user_id: currentUser.id,
+        };
+        let error;
+        if (id) {
+          ({ error } = await sb.from("anime").update(payload).eq("id", id));
+        } else {
+          ({ error } = await sb.from("anime").insert(payload));
+        }
+
+        btn.disabled = false;
+        btn.textContent = id ? "Save Changes" : "Add Anime";
+
+        if (error) {
+          errEl.textContent = error.message;
+          errEl.style.display = "block";
+          return;
+        }
+        closeForm();
+        fetchAnime();
+      }
+
+      // Close modals on overlay click
+      document.getElementById("delete-modal").addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) closeDeleteModal();
+      });
+      document.getElementById("form-modal").addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) closeForm();
+      });
+    </script>
+  </body>
+</html>
